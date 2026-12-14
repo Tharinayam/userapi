@@ -2,6 +2,7 @@ const express = require("express");
 
 const userRoutes = require("./routes/user.routes");
 const authRoutes = require("./routes/auth.routes");
+const { notFound, errorHandler } = require("./middleware/error.middleware");
 
 const app = express();
 
@@ -31,5 +32,8 @@ app.get("/api/health", async (req, res, next) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;
